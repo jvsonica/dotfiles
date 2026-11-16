@@ -1,0 +1,25 @@
+# ~/.config/ghostty/config.ghostty
+
+# Theme
+theme = TokyoNight
+
+# Font
+font-family = "Hack Nerd Font Mono"
+font-size = 12
+adjust-cell-height = 15%
+
+# Window
+window-decoration = none
+title = terminal
+window-show-tab-bar = never
+
+# Padding: WezTerm left=5, right=0, top=0, bottom=0
+window-padding-x = 5,0
+window-padding-y = 0,0
+
+# Transparency
+background-opacity = 0.8
+
+# Keybinds: match WezTerm's disabled default tab-switch bindings
+keybind = ctrl+tab=unbind
+keybind = ctrl+shift+tab=unbind

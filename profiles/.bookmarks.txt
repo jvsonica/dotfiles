@@ -1,0 +1,29 @@
+Lima IP Sprint Jira;https://addvolt.atlassian.net/jira/software/c/projects/DS/boards/416
+Lima IP Backlog Jira;https://addvolt.atlassian.net/jira/software/c/projects/DS/boards/416/backlog
+Tangerina IP Sprint Jira;https://carrier-digital.atlassian.net/jira/software/c/projects/LYNXFLT/boards/7738
+Tangerina IP Backlog Jira;https://carrier-digital.atlassian.net/jira/software/c/projects/LYNXFLT/boards/7738/backlog
+Tangerina IP Careers Confluence;https://addvolt.atlassian.net/wiki/spaces/AT1/pages/1356791891/I+P+Careers
+Cidra DI Kanban Jira;https://addvolt.atlassian.net/jira/software/c/projects/DL/boards/516
+Cidra DI Backlog;https://addvolt.atlassian.net/jira/plans/86/scenarios/86/timeline
+Cidra DI Roadmap;https://addvolt.atlassian.net/jira/plans/86/scenarios/86/timeline
+Cidra DI Careers Confluence;https://addvolt.atlassian.net/wiki/spaces/AT1/pages/2159083521/D+I+Careers
+Cidra DI Use Case Confluence;https://addvolt.atlassian.net/wiki/spaces/ADDP/pages/1671594009/Data+Lakehouse+Use+Cases
+Digital Services Lima Tangerina Cidra Retrospective List;https://addvolt.atlassian.net/wiki/spaces/AT1/pages/969703430/DS+Retrospectives
+Digital Services Lima Tangerina Cidra Meeting Notes;https://addvolt.atlassian.net/wiki/spaces/AT1/pages/942374917/DS+Meeting+notes
+Infrastructure and Platform IP Confluence Teams;https://addvolt.atlassian.net/wiki/spaces/AT1/pages/2078900235/Infrastructure+Platform
+Data and Intelligence DI Confluence Teams;https://addvolt.atlassian.net/wiki/spaces/AT1/pages/2077753368/Data+Intelligence
+Smart Charging: Detailed Design;https://addvolt.atlassian.net/wiki/spaces/MH/pages/1403846672/Smart+Charging+Detailed+Design
+Smart Charging: Weekly;https://addvolt.atlassian.net/wiki/spaces/MH/pages/edit-v2/1893400577
+Smart Charging: Solution;https://addvolt.atlassian.net/wiki/spaces/MH/pages/1731395585/Smart+Charging+Solution
+Smart Charging: System Design;https://addvolt.atlassian.net/wiki/spaces/MH/pages/1731395679/Smart+Charging+System+Design
+Smart Charging: FAQ;https://addvolt.atlassian.net/wiki/spaces/MH/pages/1598029848/Smart+Charging+FAQ
+Smart Charging: Figma;https://www.figma.com/design/JcaQW4oyYFqacXQssZo2nt/My-Addvolt?node-id=129-734&p=f&t=UDrRaNMXX6WzyTYg-0
+IoT Gateway Confluence Index;https://carrier-digital.atlassian.net/wiki/spaces/5C/pages/5795282963/IoT+Gateway+Cloud
+IoT Gateway Confluence Context;https://carrier-digital.atlassian.net/wiki/spaces/5C/pages/5794988121/3.+IOTCL+System+Context
+IoT Gateway Confluence Requirements;https://carrier-digital.atlassian.net/wiki/spaces/5C/pages/5794693132/5.+IOTCL+Functional+Requirements
+IoT Gateway Confluence Weekly;https://carrier-digital.atlassian.net/wiki/spaces/5C/pages/6179520521/IoT+Cloud+Platform+Development+Weekly
+IoT Gateway Jira Board;https://carrier-digital.atlassian.net/jira/software/c/projects/LYNXFLT/boards/7738
+IoT Gateway Jira Roadmap;https://carrier-digital.atlassian.net/browse/LYNXFLT-44187
+IoT Gateway Confluence Sensitech MQTT Topics;https://carrierengg-sensitech.atlassian.net/wiki/spaces/HWE/pages/2618785803/MQTT
+AI Radar Initiatives;https://addvolt.atlassian.net/wiki/spaces/EG1/folder/1945370625
+Confluence Addvolt Tasks;https://addvolt.atlassian.net/wiki/home/tasks

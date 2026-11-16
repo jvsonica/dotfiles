@@ -6,11 +6,24 @@
 source "$HOME/.jvsonicakeys"
 
 year_week=$(date +"%Y W%V")
-year_week_encoded=${year_week// /%20}
-cql="space=AT1%20and%20label=%22sprint-daily-log%22%20and%20label=%22digital-services%22%20and%20title~%22$year_week_encoded%22%20order%20by%20created%20desc&limit=1"
+cql="space=AT1 and label=\"sprint-daily-log-cidra\" and title ~ \"$year_week\" order by created desc"
 
-page_id=$(curl -s --user "$ATLASSIAN_USER:$ATLASSIAN_TOKEN" \
-    "https://addvolt.atlassian.net/wiki/rest/api/content/search?cql=$cql" |
+echo "CQL: $cql"
+echo "URL: https://addvolt.atlassian.net/wiki/rest/api/content/search?cql=${cql// /%20}&limit=5"
+
+page_id=$(curl -fsS --user "$ATLASSIAN_USER:$ATLASSIAN_TOKEN" \
+    --get \
+    --data-urlencode "cql=$cql" \
+    --data-urlencode "limit=5" \
+    "https://addvolt.atlassian.net/wiki/rest/api/content/search" |
     jq -r '.results[0].id // empty')
+
+# response=$(curl -fsS --user "$ATLASSIAN_USER:$ATLASSIAN_TOKEN" \
+#     --get \
+#     --data-urlencode "cql=$cql" \
+#     --data-urlencode "limit=5" \
+#     "https://addvolt.atlassian.net/wiki/rest/api/content/search")
+
+echo $page_id
 
 xdg-open "https://addvolt.atlassian.net/wiki/spaces/AT1/pages/edit-v2/$page_id"

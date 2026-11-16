@@ -5,7 +5,7 @@
 # TODO: check if file / vars are loaded, if not notify
 source "$HOME/.jvsonicakeys"
 
-cql="space=AT1%20and%20label=%22retrospective%22%20and%20label=%22cloud%22%20order%20by%20created%20desc&limit=2"
+cql="space=AT1%20and%20label=%22digital-services%22%20and%20label=%22retrospective%22%20order%20by%20created%20desc&limit=2"
 
 page_id=$(curl -s --user "$ATLASSIAN_USER:$ATLASSIAN_TOKEN" \
     "https://addvolt.atlassian.net/wiki/rest/api/content/search?cql=$cql" |

@@ -1,0 +1,76 @@
+#!/bin/bash
+
+# Detect connected external displays
+get_external_displays() {
+    xrandr --query | awk '
+        $2 == "connected" && $1 != "eDP-1" {
+            print $1
+        }
+    '
+}
+
+# Disable all external displays
+disable_external() {
+    while read -r display; do
+        [[ -z "$display" ]] && continue
+        xrandr --output "$display" --off
+    done < <(get_external_displays)
+}
+
+# Configure laptop only
+laptop_only() {
+    disable_external
+    xrandr --output eDP-1 --auto --primary
+}
+
+# Configure external display
+external_display() {
+    local position="$1"
+    local displays
+
+    mapfile -t displays < <(get_external_displays)
+
+    if [[ ${#displays[@]} -ne 1 ]]; then
+        notify-send -u critical "Display error" \
+            "Expected one external display, found ${#displays[@]}"
+        return 1
+    fi
+
+    local display="${displays[0]}"
+
+    # Use preferred resolution
+    xrandr --output eDP-1 --auto --primary \
+           --output "$display" --auto "--$position" eDP-1
+}
+
+# Menu
+choice=$(printf '%s\n' \
+    "Laptop only" \
+    "Display right" \
+    "Display above" \
+    "Reset" |
+    rofi -dmenu -i -p "Display Mode:")
+
+[[ -z "$choice" ]] && exit 0
+
+case "$choice" in
+    "Laptop only")
+        laptop_only
+        ;;
+    "Display right")
+        laptop_only
+        external_display right
+        ;;
+    "Display above")
+        laptop_only
+        external_display above
+        ;;
+    "Reset")
+        disable_external
+        xrandr --auto
+        ;;
+esac
+
+if [[ $? -eq 0 ]]; then
+    notify-send "Display configuration" "Applied: $choice"
+fi

@@ -4,14 +4,14 @@ use_rofi=false
 
 while [[ $# -gt 0 ]]; do
     case $1 in
-        --rofi)
-            use_rofi=true
-            shift
-            ;;
-        *)
-            echo "Usage: $0 [--rofi]"
-            exit 1
-            ;;
+    --rofi)
+        use_rofi=true
+        shift
+        ;;
+    *)
+        echo "Usage: $0 [--rofi]"
+        exit 1
+        ;;
     esac
 done
 

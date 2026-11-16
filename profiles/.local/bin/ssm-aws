@@ -1,0 +1,27 @@
+#!/bin/bash
+
+# Get available instance details
+instance_details=$(aws ec2 describe-instances --query "Reservations[].Instances[].[Tags[?Key=='Name'].Value|[0],InstanceId,PrivateIpAddress,PublicIpAddress]" --output text)
+
+if [ -z "$instance_details" ]; then
+    echo "No instances found. Exiting"
+    exit 1
+fi
+
+# Select instance using fzf
+# Name, InstanceId, PrivateIpAddress, PublicIpAddress
+selected_instance=$(echo "$instance_details" | awk '{print $1 "\t" $2 "\t" $3 "\t" $4}' | sort | column -t | fzf --header="Select AWS instance")
+
+# Check if no instance selected
+if [ -z "$selected_instance" ]; then
+    echo "No instance selected. Exiting..."
+    exit 1
+fi
+
+# Extract instance ID and Name tag
+instance_id=$(echo "$selected_instance" | awk '{print $2}')
+instance_name=$(echo "$selected_instance" | awk '{print $1}')
+
+# Connect via SSM
+echo "Connecting to $instance_name ($instance_id) via SSM..."
+aws ssm start-session --target "$instance_id"

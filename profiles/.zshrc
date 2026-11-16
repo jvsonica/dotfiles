@@ -106,6 +106,10 @@ source $ZSH/oh-my-zsh.sh
 
 autoload -U add-zsh-hook
 
+# Edit the current command in $EDITOR
+autoload -Uz edit-command-line
+zle -N edit-command-line
+
 # Load user profile and local bins
 if [ -d "$HOME/bin" ] ; then
     PATH="$HOME/bin:$PATH"
@@ -151,7 +155,6 @@ fi
 if [ -x /home/linuxbrew/.linuxbrew/bin/mise ]; then
     eval "$(/home/linuxbrew/.linuxbrew/bin/mise activate zsh)"
 fi
-
 
 # opencode
 export PATH=/home/leonel/.opencode/bin:$PATH
