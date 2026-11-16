@@ -15,6 +15,7 @@ return {
             json = { "jq" },
             yaml = { "yamlfmt" },
             markdown = { "prettier" },
+            typescript = { "biome-check" },
         },
         -- The options you set here will be merged with the builtin formatters.
         -- You can also define any custom formatters here.
@@ -31,6 +32,9 @@ return {
             },
             yamlfmt = {
                 prepend_args = { "--formatter", "indent=2" },
+            },
+            ["biome-check"] = {
+                require_cwd = true,
             },
             -- mdformat = {
             --     args = { "--wrap", "110", "-" },

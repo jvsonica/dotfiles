@@ -2,13 +2,14 @@ return {
     {
         "mason-org/mason.nvim",
         opts = {
-            ensure_installed = {
-                "stylua",
-                "shellcheck",
-                "shfmt",
-                "yamlfmt",
-                "mdformat",
-            },
+        ensure_installed = {
+            "stylua",
+            "shellcheck",
+            "shfmt",
+            "yamlfmt",
+            "mdformat",
+            "biome",
+        },
         },
     },
 }
