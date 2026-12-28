@@ -6,24 +6,25 @@
 source "$HOME/.jvsonicakeys"
 
 year_week=$(date +"%Y W%V")
-cql="space=AT1 and label=\"sprint-daily-log-cidra\" and title ~ \"$year_week\" order by created desc"
+# cql="space=AT1 and label=\"sprint-daily-log-cidra\" and title ~ \"$year_week\" order by created desc"
+cql="space=AT1 and label=\"sprint-daily-log-cidra\" order by created desc"
 
 echo "CQL: $cql"
-echo "URL: https://addvolt.atlassian.net/wiki/rest/api/content/search?cql=${cql// /%20}&limit=5"
+echo "URL: https://carrier-digital.atlassian.net/wiki/rest/api/content/search?cql=${cql// /%20}&limit=5"
 
 page_id=$(curl -fsS --user "$ATLASSIAN_USER:$ATLASSIAN_TOKEN" \
     --get \
     --data-urlencode "cql=$cql" \
     --data-urlencode "limit=5" \
-    "https://addvolt.atlassian.net/wiki/rest/api/content/search" |
+    "https://carrier-digital.atlassian.net/wiki/rest/api/content/search" |
     jq -r '.results[0].id // empty')
 
 # response=$(curl -fsS --user "$ATLASSIAN_USER:$ATLASSIAN_TOKEN" \
 #     --get \
 #     --data-urlencode "cql=$cql" \
 #     --data-urlencode "limit=5" \
-#     "https://addvolt.atlassian.net/wiki/rest/api/content/search")
+#     "https://carrier-digital.atlassian.net/wiki/rest/api/content/search")
 
 echo $page_id
 
-xdg-open "https://addvolt.atlassian.net/wiki/spaces/AT1/pages/edit-v2/$page_id"
+xdg-open "https://carrier-digital.atlassian.net/wiki/spaces/AT1/pages/edit-v2/$page_id"

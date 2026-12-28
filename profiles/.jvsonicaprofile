@@ -32,7 +32,25 @@ alias ts='tmux-sessionizer'
 
 # Personal scripts alias for typos or more shortcuts
 alias rrr='restart-on-stop'
-alias s='ssh-aws'
+# alias ss='ssh-aws'
+alias s='ssm-aws'
+tunel-core() {
+  [[ -n "$TMUX" ]] && tmux rename-window "tunel-core"
+  AWS_PROFILE="addvolt/base" aws ssm start-session \
+    --region eu-central-1 \
+    --target i-02f768c66d4979630 \
+    --document-name AWS-StartPortForwardingSessionToRemoteHost \
+    --parameters '{"host":["addvolt-core-data.co7z5fg1xyxe.eu-central-1.rds.amazonaws.com"],"portNumber":["5432"],"localPortNumber":["15432"]}'
+}
+tunel-raw() {
+ [[ -n "$TMUX" ]] && tmux rename-window "tunel-raw"
+ AWS_PROFILE="addvolt/base" aws ssm start-session \
+    --region eu-central-1 \
+    --target i-02f768c66d4979630 \
+    --document-name AWS-StartPortForwardingSessionToRemoteHost \
+    --parameters '{"host":["addvolt-raw-data.co7z5fg1xyxe.eu-central-1.rds.amazonaws.com"],"portNumber":["5432"],"localPortNumber":["25432"]}'
+}
+
 
 # Clipboard interactions
 alias clip-copy='xclip -selection clipboard'
@@ -100,6 +118,43 @@ awsuse() {
         | xargs -I{} echo "Account: {}"
 }
 
+# Pick git worktree
+wt() {
+    local selected
+    local dir
+
+    selected=$(
+        git worktree list --porcelain |
+        awk '
+            /^worktree / { path=substr($0, 10) }
+            /^branch / {
+                branch=$2
+                sub("refs/heads/", "", branch)
+            }
+            /^detached$/ { branch="(detached)" }
+            /^$/ {
+                print path "\t" branch
+                path=""
+                branch=""
+            }
+        ' |
+        fzf \
+            --prompt="Worktree > " \
+            --height=50% \
+            --reverse \
+            --border \
+            --with-nth=2 \
+            --preview 'git -C {1} log -5 --oneline --decorate && echo "\n--- Status ---" && git -C {1} status --short'
+    ) || return
+
+    dir="${selected%%$'\t'*}"
+
+    cd "$dir" || return
+
+    echo "Switched to $(git branch --show-current)"
+    echo "Directory: $PWD"
+}
+
 # Bookmarks
 alias bm="~/.local/bin/bookmarks.sh"
 alias b="~/.local/bin/bookmarks.sh"
@@ -107,12 +162,14 @@ alias b="~/.local/bin/bookmarks.sh"
 # Use z instead of cd
 alias cd='z'
 
-# Additional bind keys for zsh
+# Additional settings for zsh
+# bindkey -v
+
 if [[ "$SHELL" == *"zsh" ]]; then
-    # CTRL+F to open smug sessions
-    bindkey -s "^f" "cdsess\n"
     # CTRL+<space> to accept suggestion
     bindkey '^ ' autosuggest-accept
+    # In NORMAL mode, use 'vv' to open command in nvim
+    bindkey -M vicmd 'vv' edit-command-line
 fi
 
 
@@ -120,4 +177,4 @@ if [ -f "$HOME/.jvsonicakeys" ]; then
     source "$HOME/.jvsonicakeys"
 fi
 
-export AWS_PROFILE=carrier/lxf-dev/dev
+export AWS_PROFILE=cst-addvolt/standard-developer

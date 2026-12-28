@@ -8,8 +8,8 @@ source "$HOME/.jvsonicakeys"
 cql="space=AT1%20and%20label=%22digital-services%22%20and%20label=%22retrospective%22%20order%20by%20created%20desc&limit=2"
 
 page_id=$(curl -s --user "$ATLASSIAN_USER:$ATLASSIAN_TOKEN" \
-    "https://addvolt.atlassian.net/wiki/rest/api/content/search?cql=$cql" |
+    "https://carrier-digital.atlassian.net/wiki/rest/api/content/search?cql=$cql" |
     jq -r '.results[] | select(.title | contains("XX") | not) | .id' |
     head -n1)
 
-xdg-open "https://addvolt.atlassian.net/wiki/spaces/AT1/pages/edit-v2/$page_id"
+xdg-open "https://carrier-digital.atlassian.net/wiki/spaces/AT1/pages/edit-v2/$page_id"
