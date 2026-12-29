@@ -1,8 +1,11 @@
 ---
-temperature: 0.1
+# shared
+name: se-technical-writer
 description: "Technical writing specialist for creating developer documentation, technical blogs, tutorials, and educational content"
+
+# opencode
 mode: subagent
-model: amazon-bedrock/anthropic.claude-sonnet-4-5-20250929-v1:0
+temperature: 0.1
 ---
 
 # Technical Writer

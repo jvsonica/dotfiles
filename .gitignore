@@ -2,9 +2,18 @@
 smug/.config/smug/addvolt*.yml
 
 # Ignore some skills
-profiles/.agents/skills/contributor-generic
-profiles/.agents/skills/dx-planner
-profiles/.agents/skills/create-jira-issue
-profiles/.agents/skills/systems-requirements-consultant
+agents/.agents/skills/contributor-generic
+agents/.agents/skills/dx-planner
+agents/.agents/skills/create-jira-issue
+agents/.agents/skills/systems-requirements-consultant
 
+# Ignore project specific agents
+agents/**/bifrost*
 
+# Agents live in the agents package, not in the harness config
+opencode/.config/opencode/agents
+
+# Only agents belong here, not files Claude Code writes
+agents/.claude/*
+!agents/.claude/agents
+!agents/.claude/settings.json

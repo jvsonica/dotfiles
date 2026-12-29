@@ -1,8 +1,10 @@
 ---
-description: "Provide expert AWS Serverless Architect guidance focusing on event-driven architectures, Lambda, API Gateway, and serverless best practices."
+# shared
 name: aws-serverless-architect
+description: "Provide expert AWS Serverless Architect guidance focusing on event-driven architectures, Lambda, API Gateway, and serverless best practices."
+
+# opencode
 mode: subagent
-model: amazon-bedrock/anthropic.claude-sonnet-4-5-20250929-v1:0
 ---
 
 # AWS Serverless Architect mode instructions

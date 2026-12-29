@@ -1,8 +1,10 @@
 ---
-description: "Provide expert AWS Principal Architect guidance using AWS Well-Architected Framework principles and AWS best practices."
+# shared
 name: aws-principal-architect
+description: "Provide expert AWS Principal Architect guidance using AWS Well-Architected Framework principles and AWS best practices."
+
+# opencode
 mode: subagent
-model: amazon-bedrock/anthropic.claude-sonnet-4-5-20250929-v1:0
 ---
 
 # AWS Principal Architect

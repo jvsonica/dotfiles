@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Link skills and agents from the dotfiles repo into Claude Code and OpenCode.
+set -euo pipefail
+pkg=$(cd "$(dirname "$(realpath "$0")")/../.." && pwd)
+
+# real directories, so stow links files into them instead of linking the whole directory
+mkdir -p ~/.local/bin ~/.claude/{agents,skills} ~/.config/opencode/agents
+
+stow -R -d "$pkg/.." -t ~ "$(basename "$pkg")"
+stow -R -d "$pkg/.agents" -t ~/.claude/skills skills
+stow -R -d "$pkg/.agents" -t ~/.claude/agents agents
+stow -R -d "$pkg/.agents" -t ~/.config/opencode/agents agents
+echo "Linked. Restart open sessions."

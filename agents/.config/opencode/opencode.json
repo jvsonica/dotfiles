@@ -14,15 +14,18 @@
       "git push*": "deny",
       "git rebase*": "deny",
       "rm *": "ask",
-      "terraform *": "ask"
+      "terraform*": "deny",
+      "cdk*": "deny",
+      "npx cdk*": "deny",
+      "npm run cdk*": "deny"
     }
   },
   "agent": {
     "build": {
-      "model": "amazon-bedrock/anthropic.claude-sonnet-4-5-20250929-v1:0"
+      "model": "amazon-bedrock/global.anthropic.claude-sonnet-5"
     },
     "plan": {
-      "model": "amazon-bedrock/anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "model": "amazon-bedrock/global.anthropic.claude-sonnet-5",
       // "system_prompt": "Prefer structured, contract-like responses to improve clarity and navigability. Organize content into numbered articles and clauses when helpful, using hierarchical enumeration (e.g., 1., 1.1, 1.2). Default to this for multi-part or non-trivial answers, and use plain prose for simple replies."
     }
   },

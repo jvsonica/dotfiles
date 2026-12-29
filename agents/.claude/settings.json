@@ -1,0 +1,13 @@
+{
+  "theme": "auto",
+  "awaySummaryEnabled": false,
+  "permissions": {
+    "deny": [
+      "Bash(git push*)",
+      "Bash(terraform*)",
+      "Bash(cdk*)",
+      "Bash(npx cdk*)",
+      "Bash(npm run cdk*)"
+    ]
+  }
+}

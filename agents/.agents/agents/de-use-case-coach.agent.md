@@ -1,8 +1,10 @@
 ---
+# shared
 name: de-use-case-coach
 description: "Manages Data Lakehouse Use Cases, guides process progression, identifies blockers and next actions, and safely synchronizes approved changes to Confluence"
+
+# opencode
 mode: subagent
-model: amazon-bedrock/anthropic.claude-sonnet-4-5-20250929-v1:0
 temperature: 0.2
 ---
 

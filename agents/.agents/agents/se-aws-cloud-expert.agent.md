@@ -1,8 +1,10 @@
 ---
+# shared
 name: aws-cloud-expert
 description: "AWS Cloud Expert provides deep, hands-on guidance for designing, building, and operating AWS workloads. Covers the full AWS ecosystem — serverless, containers, databases, networking, IaC, security, and cost optimization — grounded in the AWS Well-Architected Framework."
+
+# opencode
 mode: subagent
-model: amazon-bedrock/anthropic.claude-sonnet-4-5-20250929-v1:0
 ---
 
 # AWS Cloud Expert

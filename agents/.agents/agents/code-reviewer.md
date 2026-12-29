@@ -1,28 +1,14 @@
 ---
+# shared
+name: code-reviewer
 description: Reviews local changes and PRs with evidence-backed findings and actionable fixes
+
+# opencode
 mode: subagent
-model: openai/gpt-5.4-mini
 temperature: 0.1
-permission:
-  write: deny
-  edit: deny
-  read: allow
-  glob: allow
-  grep: allow
-  list: allow
-  bash:
-    "*": ask
-    "git status*": allow
-    "git diff*": allow
-    "git log*": allow
-    "git show*": allow
-    "git branch*": allow
-    "git rev-parse*": allow
-    "git merge-base*": allow
-    "gh pr view*": allow
-    "gh pr diff*": allow
-    "gh api repos/*/pulls/*": allow
-    "gh pr checkout*": ask
+
+# claude
+disallowedTools: Write, Edit, NotebookEdit
 ---
 
 # Code Reviewer
