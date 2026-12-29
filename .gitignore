@@ -6,6 +6,7 @@ agents/.agents/skills/contributor-generic
 agents/.agents/skills/dx-planner
 agents/.agents/skills/create-jira-issue
 agents/.agents/skills/systems-requirements-consultant
+agents/.agents/skills/cidra-*
 
 # Ignore project specific agents
 agents/**/bifrost*
