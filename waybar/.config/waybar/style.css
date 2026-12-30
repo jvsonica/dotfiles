@@ -1,0 +1,111 @@
+/* catppuccin, same colors as polybar */
+@define-color crust rgba(24, 25, 38, 0.93);
+@define-color text #cad3f5;
+@define-color peach #f5a97f;
+@define-color surface0 #363a4f;
+@define-color red #ed8796;
+@define-color overlay0 #6e738d;
+
+* {
+    font-family: "JetBrainsMonoNL Nerd Font", "Hack Nerd Font";
+    font-size: 12px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+/* The bar itself is invisible, each zone is a floating pill */
+window#waybar {
+    background: transparent;
+    color: @text;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: @crust;
+    border-radius: 8px;
+}
+
+#workspaces {
+    padding: 4px;
+}
+
+#workspaces button {
+    min-width: 10px;
+    padding: 0 7px;
+    margin-right: 6px;
+    border-radius: 5px;
+    color: @text;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#workspaces button:last-child {
+    margin-right: 0;
+}
+
+#workspaces button:hover {
+    background: @surface0;
+}
+
+#workspaces button.focused {
+    background: @peach;
+    color: @surface0;
+}
+
+#workspaces button.urgent {
+    background: @red;
+    color: @surface0;
+}
+
+#mode {
+    margin: 4px 0;
+    padding: 0 10px;
+    border-radius: 5px;
+    background: @red;
+    color: @surface0;
+}
+
+#window {
+    padding: 0 14px 0 8px;
+}
+
+/* No focused window: keep the pill tight around the workspaces */
+window#waybar.empty #window {
+    padding: 0;
+}
+
+#custom-media-prev {
+    padding: 0 4px 0 14px;
+}
+
+#custom-media {
+    padding: 0 8px;
+}
+
+#custom-media-next {
+    padding: 0 10px 0 4px;
+}
+
+#pulseaudio,
+#custom-memory,
+#custom-cpu,
+#battery,
+#tray,
+#clock {
+    padding: 0 9px;
+}
+
+#pulseaudio {
+    padding-left: 14px;
+}
+
+#clock {
+    padding-right: 14px;
+}
+
+#pulseaudio.muted {
+    color: @overlay0;
+}

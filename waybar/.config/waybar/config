@@ -1,0 +1,109 @@
+// Ported from ~/.config/polybar/config.ini. Media scripts are shared with polybar.
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "margin-top": 5,
+    "margin-left": 5,
+    "margin-right": 5,
+    "spacing": 0,
+    "modules-left": [
+        "sway/workspaces",
+        "sway/mode",
+        "sway/window"
+    ],
+    "modules-center": [
+        "custom/media-prev",
+        "custom/media",
+        "custom/media-next"
+    ],
+    "modules-right": [
+        "pulseaudio",
+        "custom/memory",
+        "custom/cpu",
+        "battery",
+        "tray",
+        "clock"
+    ],
+    "sway/workspaces": {
+        "all-outputs": true,
+        "disable-scroll": true
+    },
+    "sway/window": {
+        "max-length": 60,
+        "tooltip": false
+    },
+    "custom/media-prev": {
+        "exec": "~/.config/polybar/scripts/media-prev.sh",
+        "interval": 5,
+        "on-click": "playerctl previous -p playerctld",
+        "tooltip": false
+    },
+    "custom/media": {
+        "exec": "~/.config/polybar/scripts/media-status.sh",
+        "interval": 1,
+        "format": "  {}",
+        "escape": true,
+        "on-click": "playerctl play-pause -p playerctld",
+        "tooltip": false
+    },
+    "custom/media-next": {
+        "exec": "~/.config/polybar/scripts/media-next.sh",
+        "interval": 5,
+        "on-click": "playerctl next -p playerctld",
+        "tooltip": false
+    },
+    "pulseaudio": {
+        "format": "<span size='x-large' rise='-2000' color='#f5a97f'>{icon}</span> {volume:3}%",
+        "format-muted": "<span size='x-large' rise='-2000'>󰝟</span> {volume:3}%",
+        "scroll-step": 5,
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-click-right": "pavucontrol",
+        "tooltip": false,
+        "format-icons": [
+            "󰕿",
+            "󰖀",
+            "󰕾"
+        ]
+    },
+    "custom/memory": {
+        "exec": "~/.config/waybar/scripts/memory.sh",
+        "interval": 2,
+        "format": "<span size='medium' rise='0' color='#f5a97f'></span>  {}%",
+        "on-click": "~/.config/waybar/scripts/memory.sh --popup",
+        "tooltip": false
+    },
+    "custom/cpu": {
+        "format": "<span size='xx-large' rise='-3000' color='#f5a97f'>󰍛</span> {}%",
+        "tooltip": false,
+        "on-click": "~/.config/waybar/scripts/cpu.sh --popup",
+        "exec": "~/.config/waybar/scripts/cpu.sh",
+        "restart-interval": 5
+    },
+    "battery": {
+        "bat": "BAT0",
+        "interval": 5,
+        "format": "<span size='x-large' rise='-2000'>{icon}</span>  {capacity:3}% -{power:5.2f}W",
+        "format-charging": "<span size='x-large' rise='-2000'>{icon}</span>  {capacity:3}% +{power:5.2f}W",
+        "format-plugged": "<span size='x-large' rise='-2000'></span>  {capacity:3}%",
+        "format-full": "<span size='x-large' rise='-2000'></span>  {capacity:3}%",
+        "format-icons": [
+            "",
+            "",
+            "",
+            "",
+            ""
+        ],
+        "on-click": "~/.config/waybar/scripts/battery.sh --popup",
+        "tooltip": false
+    },
+    "tray": {
+        "spacing": 8
+    },
+    "clock": {
+        "interval": 1,
+        "format": "{:%Y-%m-%d W%V %H:%M %Z}",
+        "on-click": "gsimplecal",
+        "tooltip": false
+    }
+}
