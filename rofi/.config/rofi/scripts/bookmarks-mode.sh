@@ -13,7 +13,10 @@ if [[ "$ROFI_RETV" == "1" ]]; then
     exit 0
 fi
 
+# Nerd Font bookmark glyph, drawn in the same column as the app icons
+icon="<span foreground='#CDD6F4'></span>"
+
 while IFS=';' read -r name url; do
     [[ -z "$name" || -z "$url" ]] && continue
-    echo -en "${name}\0info\x1f${url}\n"
+    echo -en "${name}\0icon\x1f${icon}\x1finfo\x1f${url}\n"
 done <<< "$bookmarks_file"

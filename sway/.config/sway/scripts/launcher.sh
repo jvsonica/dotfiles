@@ -5,5 +5,5 @@
 [[ -f ~/.profile ]] && . ~/.profile
 
 exec rofi -show combi -modes combi \
-    -combi-modes "drun#run#🔖:$HOME/.config/rofi/scripts/bookmarks-mode.sh" \
+    -combi-modes "drun#run#bookmarks:$HOME/.config/rofi/scripts/bookmarks-mode.sh" \
     -display-combi ""

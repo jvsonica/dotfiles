@@ -15,6 +15,13 @@ configuration {
     display-run:                "";
     display-filebrowser:        "";
     display-window:             "";
+    combi-display-format:       "{text}";
+    drun {
+        fallback-icon:          "application-x-executable";
+    }
+    run {
+        fallback-icon:          "utilities-terminal";
+    }
 	drun-display-format:        "{name} [<span weight='light' size='small'><i>({generic})</i></span>]";
 	window-format:              "{w} · {c} · {t}";
 }
