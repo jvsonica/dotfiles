@@ -3,10 +3,10 @@
 # Theme
 theme = TokyoNight
 
-# Font
-font-family = "Hack Nerd Font Mono"
+# Font is built-in JetBrains background-opacity
 font-size = 12
-adjust-cell-height = 15%
+adjust-cell-width = -1
+adjust-cell-height = 5%
 
 # Window
 window-decoration = none
@@ -20,6 +20,13 @@ window-padding-y = 0,0
 # Transparency
 background-opacity = 0.8
 
-# Keybinds: match WezTerm's disabled default tab-switch bindings
+# Keybinds 
+
+# useful in many tui like opencode
 keybind = ctrl+tab=unbind
+
+# useful in many tui like opencode
 keybind = ctrl+shift+tab=unbind
+
+# ensure ctrl+shift+v and ctrl+v work on the same clipboard
+keybind = shift+insert=paste_from_clipboard 
