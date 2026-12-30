@@ -18,7 +18,7 @@ window-padding-x = 5,0
 window-padding-y = 0,0
 
 # Transparency
-background-opacity = 0.8
+background-opacity = 0.95
 
 # Keybinds 
 
@@ -30,3 +30,7 @@ keybind = ctrl+shift+tab=unbind
 
 # ensure ctrl+shift+v and ctrl+v work on the same clipboard
 keybind = shift+insert=paste_from_clipboard 
+
+# programs copy with wl-copy/xclip instead. Copying through ghostty can leave it
+# pasting its own old copy, ignoring what is copied elsewhere
+clipboard-write = deny

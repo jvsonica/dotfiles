@@ -53,10 +53,15 @@ tunel-raw() {
 
 
 # Clipboard interactions
-alias clip-copy='xclip -selection clipboard'
+if [ -n "$WAYLAND_DISPLAY" ]; then
+    alias clip-copy='wl-copy'
+    alias clip-paste='wl-paste --no-newline'
+else
+    alias clip-copy='xclip -selection clipboard'
+    alias clip-paste='xclip -selection clipboard -o'
+fi
 alias clip='clip-copy'
-alias clip-paste='xclip -selection clipboard -o'
-alias clip-decode='xclip -selection clipboard -o | base64 -d'
+alias clip-decode='clip-paste | base64 -d'
 
 # Utility aliases of existing binaries
 alias python='python3'
