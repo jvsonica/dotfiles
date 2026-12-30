@@ -4,8 +4,8 @@
 #   --popup    toggle a popup with the details
 
 export LC_ALL=C
-supplies=/sys/class/power_supply
-battery=$supplies/BAT0
+scripts=$(dirname "$0")
+battery=/sys/class/power_supply/BAT0
 
 row() { printf '%-15s %12s\n' "$1" "$2"; }
 
@@ -22,7 +22,7 @@ time_left() {
 }
 
 details() {
-    local status now full design voltage current device
+    local status now full design voltage current
     status=$(<"$battery/status")
     now=$(<"$battery/charge_now")
     full=$(<"$battery/charge_full")
@@ -46,14 +46,14 @@ details() {
     row "Cycles" "$(<"$battery/cycle_count")"
     row "Temperature" "$(($(<"$battery/temp") / 10)) C"
 
-    # Wireless mouse, keyboard, headset...
-    local separator=$'\n'
-    for device in "$supplies"/*; do
-        [[ "$(cat "$device/scope" 2>/dev/null)" == "Device" && -r "$device/capacity" ]] || continue
+    # Wireless devices, only when connected
+    local separator=$'\n' name level
+    while IFS=$'\t' read -r name level; do
         printf '%s' "$separator"
         separator=
-        row "$(head -c 15 "$device/model_name")" "$(<"$device/capacity")%"
-    done
+        # Same width as row, with more room for the name
+        printf '%-20s %7s\n' "${name:0:20}" "$level"
+    done < <("$scripts/battery-peripherals.sh"; "$scripts/battery-jabra.sh")
 }
 
 case "$1" in
