@@ -21,6 +21,9 @@ window-padding-y = 0,0
 # Transparency
 background-opacity = 0.95
 
+# Scroll speed: precision = touchpad (default 1), discrete = mouse wheel (default 3)
+mouse-scroll-multiplier = precision:0.6,discrete:2
+
 # Keybinds 
 
 # useful in many tui like opencode
