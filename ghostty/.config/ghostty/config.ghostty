@@ -3,10 +3,11 @@
 # Theme
 theme = TokyoNight
 
-# Font is built-in JetBrains background-opacity
+# Font
+font-family = Hack Nerd Font
 font-size = 12
 adjust-cell-width = -1
-adjust-cell-height = 5%
+adjust-cell-height = 10%
 
 # Window
 window-decoration = none
