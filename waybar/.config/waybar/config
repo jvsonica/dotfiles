@@ -83,10 +83,10 @@
     "battery": {
         "bat": "BAT0",
         "interval": 5,
-        "format": "<span size='x-large' rise='-2000'>{icon}</span>  {capacity:3}% -{power:5.2f}W",
-        "format-charging": "<span size='x-large' rise='-2000'>{icon}</span>  {capacity:3}% +{power:5.2f}W",
-        "format-plugged": "<span size='x-large' rise='-2000'></span>  {capacity:3}%",
-        "format-full": "<span size='x-large' rise='-2000'></span>  {capacity:3}%",
+        "format": "<span size='x-large' rise='-2000' color='#f5a97f'>{icon}</span>  {capacity:3}% -{power:5.2f}W",
+        "format-charging": "<span size='x-large' rise='-2000' color='#f5a97f'>{icon}</span>  {capacity:3}% +{power:5.2f}W",
+        "format-plugged": "<span size='x-large' rise='-2000' color='#f5a97f'></span>  {capacity:3}%",
+        "format-full": "<span size='x-large' rise='-2000' color='#f5a97f'></span>  {capacity:3}%",
         "format-icons": [
             "",
             "",
