@@ -34,23 +34,7 @@ alias ts='tmux-sessionizer'
 alias rrr='restart-on-stop'
 # alias ss='ssh-aws'
 alias s='ssm-aws'
-tunel-core() {
-  [[ -n "$TMUX" ]] && tmux rename-window "tunel-core"
-  AWS_PROFILE="addvolt/base" aws ssm start-session \
-    --region eu-central-1 \
-    --target i-02f768c66d4979630 \
-    --document-name AWS-StartPortForwardingSessionToRemoteHost \
-    --parameters '{"host":["addvolt-core-data.co7z5fg1xyxe.eu-central-1.rds.amazonaws.com"],"portNumber":["5432"],"localPortNumber":["15432"]}'
-}
-tunel-raw() {
- [[ -n "$TMUX" ]] && tmux rename-window "tunel-raw"
- AWS_PROFILE="addvolt/base" aws ssm start-session \
-    --region eu-central-1 \
-    --target i-02f768c66d4979630 \
-    --document-name AWS-StartPortForwardingSessionToRemoteHost \
-    --parameters '{"host":["addvolt-raw-data.co7z5fg1xyxe.eu-central-1.rds.amazonaws.com"],"portNumber":["5432"],"localPortNumber":["25432"]}'
-}
-
+alias s-tunnel='aws-ssm-tunnel'
 
 # Clipboard interactions
 if [ -n "$WAYLAND_DISPLAY" ]; then
@@ -182,4 +166,4 @@ if [ -f "$HOME/.jvsonicakeys" ]; then
     source "$HOME/.jvsonicakeys"
 fi
 
-export AWS_PROFILE=cst-addvolt/standard-developer
+export AWS_PROFILE=addvolt/dev/standard-developer

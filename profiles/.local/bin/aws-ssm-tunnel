@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# SSM tunnel to an RDS instance.
+#   run         foreground, Ctrl-C closes it
+#   start/stop  detached systemd user unit (DBeaver Before Connect / After Disconnect)
+#   status      show which tunnels are open
+set -euo pipefail
+
+usage() { echo "usage: aws-ssm-tunnel run|start|stop prd-core|prd-core-ro|prd-raw|dev-core|dev-raw, or aws-ssm-tunnel status" >&2; exit 2; }
+
+action="${1:-}"
+name="${2:-}"
+
+if [[ "$action" == status ]]; then
+  for name in prd-core prd-core-ro prd-raw dev-core dev-raw; do "$0" _status "$name"; done
+  exit 0
+fi
+
+case "$name" in
+  prd-core)    host=addvolt-core-data;              port=15432 ;;
+  prd-core-ro) host=addvolt-core-data-read-replica; port=35432 ;;
+  prd-raw)     host=addvolt-raw-data;               port=25432 ;;
+  dev-core)    host=addvolt-core-data;              port=15433 ;;
+  dev-raw)     host=addvolt-raw-data;               port=25433 ;;
+  *) usage ;;
+esac
+unit="aws-ssm-tunnel-$name"
+
+case "$name" in
+  prd-*)
+    profile=addvolt/prd/standard-admin
+    bastion=i-02f768c66d4979630
+    domain=co7z5fg1xyxe.eu-central-1.rds.amazonaws.com
+    ;;
+  dev-*)
+    profile=addvolt/dev/standard-admin
+    bastion=i-0416e11cd6436c1a2 # 006-faraday-dev
+    domain=ctk8uaaoywme.eu-central-1.rds.amazonaws.com
+    ;;
+esac
+
+# absolute path: DBeaver's PATH doesn't include homebrew
+tunnel=(
+  /home/linuxbrew/.linuxbrew/bin/aws ssm start-session
+  --region eu-central-1
+  --target "$bastion"
+  --document-name AWS-StartPortForwardingSessionToRemoteHost
+  --parameters "{\"host\":[\"$host.$domain\"],\"portNumber\":[\"5432\"],\"localPortNumber\":[\"$port\"]}"
+)
+
+listening() { [[ -n "$(ss -Hltn "sport = :$port")" ]]; }
+
+case "$action" in
+  run)
+    if listening; then
+      echo "port $port is already in use, $name tunnel is probably already up (DBeaver?)" >&2
+      exit 1
+    fi
+    AWS_PROFILE="$profile" exec "${tunnel[@]}"
+    ;;
+  start)
+    # one start at a time, so connections opened together share the tunnel
+    exec 9>"${XDG_RUNTIME_DIR:-/run/user/$UID}/$unit.lock"
+    flock 9
+    listening && exit 0 # reuse an existing tunnel
+    systemctl --user stop "$unit" 2>/dev/null || true
+    systemd-run --user --quiet --collect --unit="$unit" \
+      --setenv=AWS_PROFILE="$profile" "${tunnel[@]}"
+    for _ in {1..75}; do
+      listening && exit 0
+      sleep 0.2
+    done
+    echo "tunnel not ready; see: journalctl --user -u $unit" >&2
+    exit 1
+    ;;
+  _status) # one line of "status"
+    if ! listening; then state="closed"
+    elif systemctl --user is-active --quiet "$unit"; then state="open (background)"
+    else state="open (terminal or other process)"
+    fi
+    printf '%-12s localhost:%s  %s\n' "$name" "$port" "$state"
+    ;;
+  stop) systemctl --user stop "$unit" 2>/dev/null || true ;;
+  *) usage ;;
+esac

@@ -7,18 +7,21 @@ IoT Gateway Confluence Index;https://carrier-digital.atlassian.net/wiki/spaces/5
 IoT Gateway Confluence Context;https://carrier-digital.atlassian.net/wiki/spaces/5C/pages/5794988121/3.+IOTCL+System+Context
 IoT Gateway Confluence Requirements;https://carrier-digital.atlassian.net/wiki/spaces/5C/pages/5794693132/5.+IOTCL+Functional+Requirements
 IoT Gateway Confluence Weekly;https://carrier-digital.atlassian.net/wiki/spaces/5C/pages/6179520521/IoT+Cloud+Platform+Development+Weekly
-IoT Gateway Jira Board;https://carrier-digital.atlassian.net/jira/software/c/projects/LYNXFLT/boards/7738
-IoT Gateway Jira Roadmap;https://carrier-digital.atlassian.net/browse/LYNXFLT-44187
 IoT Gateway Confluence Sensitech MQTT Topics;https://carrierengg-sensitech.atlassian.net/wiki/spaces/HWE/pages/2618785803/MQTT
-SNOW Atlassian Request;https://carrier.service-now.com/sp_v2?id=sc_cat_item&sys_id=aa99dcc23bcbc690a861efd355e45a7c&table=sc_cat_item&searchTerm=AWS,%20Atlassian%20Tools%20Access%20Request
 AWS Control Tower;https://d-906743c3c3.awsapps.com/start/#/
 Confluence Addvolt Tasks;https://carrier-digital.atlassian.net/wiki/home/tasks
-Cidra: Use Cases;https://carrier-digital.atlassian.net/wiki/spaces/ADDP/pages/6378914726/Data+Lakehouse+Use+Cases
-Cidra: Annual Recap;https://carrier-digital.atlassian.net/wiki/spaces/ADDP/pages/6378914288/2026W39+Addvolt+Annual+Recap+2026
 Confluence Carrier Digital;https://carrier-digital.atlassian.net/wiki/home
-Cidra Data and Intelligence Confluence;https://carrier-digital.atlassian.net/wiki/spaces/AT1/pages/6376737157/Data+Intelligence
 Lima Sprint Jira;https://carrier-digital.atlassian.net/jira/software/c/projects/LYNXFLT/boards/2043
-Tangerina Jira Board;https://carrier-digital.atlassian.net/jira/software/c/projects/DS/boards/7870
-Tangerina Confluence Team Hub;https://carrier-digital.atlassian.net/wiki/spaces/AT1/pages/6376733336/I+P+Team+Hub
-Cidra Jira Board;https://carrier-digital.atlassian.net/jira/software/c/projects/DS/boards/7855
-Cidra Confluence Team Hub;https://carrier-digital.atlassian.net/wiki/spaces/AT1/pages/6376737133/D+I+Team+Hub
+🍊 Tangerina Jira Board;https://carrier-digital.atlassian.net/jira/software/c/projects/DS/boards/7870
+🍊 Tangerina Confluence Team Hub;https://carrier-digital.atlassian.net/wiki/spaces/AT1/pages/6376733336/I+P+Team+Hub
+🍋 Cidra: Use Cases;https://carrier-digital.atlassian.net/wiki/spaces/ADDP/pages/6378914726/Data+Lakehouse+Use+Cases
+🍋 Cidra: Annual Recap;https://carrier-digital.atlassian.net/wiki/spaces/ADDP/pages/6378914288/2026W39+Addvolt+Annual+Recap+2026
+🍋 Cidra Data and Intelligence Confluence;https://carrier-digital.atlassian.net/wiki/spaces/AT1/pages/6376737157/Data+Intelligence
+🍋 Cidra Jira Board;https://carrier-digital.atlassian.net/jira/software/c/projects/DS/boards/7855
+🍋 Cidra Confluence Team Hub;https://carrier-digital.atlassian.net/wiki/spaces/AT1/pages/6376737133/D+I+Team+Hub
+🍋 Cidra Careers People;https://carrier-digital.atlassian.net/wiki/spaces/AT1/folder/6376741686
+🍋 Cidra Guidelines;https://carrier-digital.atlassian.net/wiki/spaces/AT1/pages/6376737152/D+I+Guidelines
+Microsoft Entra;https://myapps.microsoft.com/
+Planisware;https://carrier.planisware.live/app/plw/collaboration/Time%20cards/Time%20card%20input
+SNOW Service Now;https://carrier.service-now.com/sp_v2
+SNOW Atlassian Request;https://carrier.service-now.com/sp_v2?id=sc_cat_item&sys_id=aa99dcc23bcbc690a861efd355e45a7c&table=sc_cat_item&searchTerm=AWS,%20Atlassian%20Tools%20Access%20Request
