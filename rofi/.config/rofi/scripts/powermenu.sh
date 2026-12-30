@@ -79,7 +79,11 @@ run_cmd() {
 		elif [[ $1 == '--hibernate' ]]; then
 			systemctl hibernate
 		elif [[ $1 == '--logout' ]]; then
-			i3-msg exit
+			if [[ -n "$SWAYSOCK" ]]; then
+				swaymsg exit
+			else
+				i3-msg exit
+			fi
 		fi
 	else
 		exit 0
@@ -96,7 +100,9 @@ case ${chosen} in
 		run_cmd --reboot
         ;;
 	$lock)
-		if which betterlockscreen >/dev/null 2>&1; then
+		if [[ -n "$SWAYSOCK" ]]; then
+			~/.config/sway/scripts/lock.sh
+		elif which betterlockscreen >/dev/null 2>&1; then
 			betterlockscreen -l
 		elif which i3lock >/dev/null 2>&1; then
 			i3lock
