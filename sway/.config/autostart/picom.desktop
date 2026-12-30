@@ -1,0 +1,15 @@
+[Desktop Entry]
+NotShowIn=sway;
+Version=1.0
+Type=Application
+NoDisplay=false
+Name=picom
+GenericName=X compositor
+Comment=An X compositor
+Categories=Utility;
+Keywords=compositor;composite manager;window effects;transparency;opacity;
+TryExec=picom
+Exec=picom
+StartupNotify=false
+Terminal=false
+Icon=picom
