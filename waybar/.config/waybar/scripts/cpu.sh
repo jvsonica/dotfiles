@@ -1,5 +1,5 @@
 #!/bin/bash
-# CPU usage for waybar: without arguments, prints the percentage every 2 seconds.
+# CPU usage for waybar: without arguments, prints the percentage once.
 # Time waiting for I/O counts as idle; waybar's own module counts it as usage,
 # which reads too high with apps that keep io_uring requests open.
 #   --details  keep printing usage, load, temperature, clock and the busiest processes
@@ -7,6 +7,7 @@
 
 export LC_ALL=C
 last_usage="${XDG_RUNTIME_DIR:-/tmp}/waybar-cpu-usage"
+last_sample="${XDG_RUNTIME_DIR:-/tmp}/waybar-cpu-sample"
 
 row() { printf '%-15s %9s\n' "$1" "$2"; }
 
@@ -48,7 +49,7 @@ case "$1" in
                     printf "%-15s %8.1f%%\n", substr($12, 1, 15), $9 / cores
                     shown++
                 }' <<<"$sample")
-            details "$usage" "$processes"
+            details "$usage" "$processes" || exit # the popup was closed
             delay=2
         done
         ;;
@@ -57,14 +58,15 @@ case "$1" in
         pkill -f "^/usr/bin/python3 $popup $0" || exec /usr/bin/python3 "$popup" "$0" --details
         ;;
     *)
-        while read -r _ user nice system idle iowait irq softirq steal _ </proc/stat; do
-            busy=$((user + nice + system + irq + softirq + steal))
-            total=$((busy + idle + iowait))
-            usage=$((last_total ? 100 * (busy - last_busy) / (total - last_total) : 0))
-            printf '%3d\n' "$usage"
-            echo "$usage%" >"$last_usage"
-            last_busy=$busy last_total=$total
-            sleep 2
-        done
+        # Usage is measured since the previous run, which is kept in a file
+        read -r _ user nice system idle iowait irq softirq steal _ </proc/stat
+        busy=$((user + nice + system + irq + softirq + steal))
+        total=$((busy + idle + iowait))
+        read -r last_busy last_total 2>/dev/null <"$last_sample"
+        elapsed=$((total - ${last_total:-0}))
+        usage=$((elapsed > 0 ? 100 * (busy - ${last_busy:-0}) / elapsed : 0))
+        echo "$busy $total" >"$last_sample"
+        echo "$usage%" >"$last_usage"
+        printf '%3d\n' "$usage"
         ;;
 esac

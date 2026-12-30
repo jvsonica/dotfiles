@@ -29,18 +29,21 @@ done
 uptime="$(uptime -p | sed -e 's/up //g')"
 host="$(hostname)"
 
-# Options
-shutdown=''
-reboot=''
-lock=''
-hibernate=''
-logout=''
-yes=''
-no=''
+# item <icon> <label>: an icon with a small label below it
+item() { printf "%s\n<span size='14336'>%s</span>" "$1" "$2"; }
+
+# Options, icons from Nerd Fonts (Material Design)
+shutdown=$(item $'\U000f0425' "Shut down")
+reboot=$(item $'\U000f0709' "Restart")
+lock=$(item $'\U000f033e' "Lock")
+hibernate=$(item $'\U000f0904' "Hibernate")
+logout=$(item $'\U000f0343' "Log out")
+yes=$(item $'\U000f012c' "Yes")
+no=$(item $'\U000f0156' "No")
 
 # Rofi CMD
 rofi_cmd() {
-	rofi -dmenu \
+	rofi -dmenu -markup-rows -sep '\0' -eh 2 \
 		-p "Goodbye ${USER}" \
 		-mesg "Uptime: $uptime" \
 		-theme "$theme_path"
@@ -48,7 +51,7 @@ rofi_cmd() {
 
 # Confirmation CMD
 confirm_cmd() {
-	rofi -dmenu \
+	rofi -dmenu -markup-rows -sep '\0' -eh 2 \
 		-p 'Confirmation' \
 		-mesg 'Are you Sure?' \
 		-theme "$confirm_theme_path"
@@ -57,7 +60,7 @@ confirm_cmd() {
 # Ask for confirmation
 confirm_exit() {
 	if [[ "$confirm" == true ]]; then
-		echo -e "$yes\n$no" | confirm_cmd
+		printf '%s\0' "$yes" "$no" | confirm_cmd
 	else
 		printf '%s\n' "$yes"
 	fi
@@ -65,7 +68,7 @@ confirm_exit() {
 
 # Pass variables to rofi dmenu
 run_rofi() {
-	echo -e "$lock\n$hibernate\n$logout\n$reboot\n$shutdown" | rofi_cmd
+	printf '%s\0' "$lock" "$hibernate" "$logout" "$reboot" "$shutdown" | rofi_cmd
 }
 
 # Execute Command
@@ -92,14 +95,14 @@ run_cmd() {
 
 # Actions
 chosen="$(run_rofi)"
-case ${chosen} in
-    $shutdown)
+case "$chosen" in
+    "$shutdown")
 		run_cmd --shutdown
         ;;
-    $reboot)
+    "$reboot")
 		run_cmd --reboot
         ;;
-	$lock)
+	"$lock")
 		if [[ -n "$SWAYSOCK" ]]; then
 			~/.config/sway/scripts/lock.sh
 		elif which betterlockscreen >/dev/null 2>&1; then
@@ -108,10 +111,10 @@ case ${chosen} in
 			i3lock
 		fi
         ;;
-	$hibernate)
+	"$hibernate")
 		run_cmd --hibernate
         ;;
-	$logout)
+	"$logout")
 		run_cmd --logout
         ;;
 esac

@@ -13,6 +13,8 @@ configuration {
 }
 
 /*****----- Global Properties -----*****/
+@import                          "../colors/catppuccin.rasi"
+
 * {
     /* Resolution : 1920x1080 */
     mainbox-spacing:             50px;
@@ -24,16 +26,15 @@ configuration {
     element-padding:             16px;
     element-border-radius:       0px;
 
-    background-window:           black/30%;
-    background-normal:           white/5%;
-    background-selected:         white/15%;
-    foreground-normal:           white;
-    foreground-selected:         white;
+    background-window:           @background;
+    background-normal:           @background-alt;
+    background-selected:         @selected;
+    foreground-normal:           @foreground;
+    foreground-selected:         @background;
 }
 
 /*****----- Main Window -----*****/
 window {
-    transparency:                "real";
     location:                    center;
     anchor:                      center;
     fullscreen:                  true;
@@ -114,7 +115,7 @@ element {
     cursor:                      pointer;
 }
 element-text {
-    font:                        "32";
+    font:                        "JetBrainsMono Nerd Font 32";
     background-color:            transparent;
     text-color:                  inherit;
     cursor:                      inherit;

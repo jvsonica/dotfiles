@@ -78,7 +78,7 @@
         "tooltip": false,
         "on-click": "~/.config/waybar/scripts/cpu.sh --popup",
         "exec": "~/.config/waybar/scripts/cpu.sh",
-        "restart-interval": 5
+        "interval": 2
     },
     "battery": {
         "bat": "BAT0",
