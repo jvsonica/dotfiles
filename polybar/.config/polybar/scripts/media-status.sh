@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# The name of polybar bar which houses the main spotify module and the control modules.
+# The name of polybar bar which houses the main media module and the control modules.
 PARENT_BAR="now-playing"
 PARENT_BAR_PID=$(pgrep -a "polybar" | grep "$PARENT_BAR" | cut -d" " -f1)
 
@@ -9,7 +9,7 @@ PARENT_BAR_PID=$(pgrep -a "polybar" | grep "$PARENT_BAR" | cut -d" " -f1)
 # Examples: spotify, vlc, chrome, mpv and others.
 # Use `playerctld` to always detect the latest player.
 # See more here: https://github.com/altdesktop/playerctl/#selecting-players-to-control
-PLAYER="spotify"
+PLAYER="playerctld"
 
 # Format of the information displayed
 # Eg. {{ artist }} - {{ album }} - {{ title }}
@@ -19,7 +19,7 @@ FORMAT="{{ title }} - {{ artist }}"
 # Sends $2 as message to all polybar PIDs that are part of $1
 update_hooks() {
     while IFS= read -r id; do
-        polybar-msg -p "$id" hook spotify-play-pause "$2" 1>/dev/null 2>&1
+        polybar-msg -p "$id" hook media-play-pause "$2" 1>/dev/null 2>&1
     done < <(echo "$1")
 }
 
@@ -27,6 +27,8 @@ update_hooks() {
 print_metadata() {
     local output
     output=$(playerctl --player=$PLAYER metadata --format "$FORMAT")
+    # Some players (e.g. browsers) don't report an artist
+    output="${output% - }"
     if [ ${#output} -gt 60 ]; then
         echo "${output:0:57}..."
     else

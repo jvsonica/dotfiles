@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# Set the source audio player here (needs to match your main script)
-PLAYER="spotify"
+# playerctld follows the most recently active player (needs to match your main script)
+PLAYER="playerctld"
 
 # Get playback status, suppressing errors
 status=$(playerctl --player=$PLAYER status 2>/dev/null)
@@ -13,6 +13,6 @@ if [ $EXIT_CODE -ne 0 ] || [ "$status" = "Stopped" ]; then
     exit 0
 fi
 
-# If we reach here, a song is playing or paused, so output the previous icon.
+# If we reach here, a song is playing or paused, so output the next icon.
 # Make sure the icon is correctly rendered by your font.
-echo "󰒮 "
+echo "󰒭 "
