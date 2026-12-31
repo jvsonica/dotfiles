@@ -35,7 +35,7 @@
     },
     "custom/media-prev": {
         "exec": "~/.config/polybar/scripts/media-prev.sh",
-        "interval": 5,
+        "interval": 1,
         "on-click": "playerctl previous -p playerctld",
         "tooltip": false
     },
@@ -49,7 +49,7 @@
     },
     "custom/media-next": {
         "exec": "~/.config/polybar/scripts/media-next.sh",
-        "interval": 5,
+        "interval": 1,
         "on-click": "playerctl next -p playerctld",
         "tooltip": false
     },

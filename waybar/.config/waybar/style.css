@@ -21,10 +21,25 @@ window#waybar {
 }
 
 .modules-left,
-.modules-center,
 .modules-right {
     background: @crust;
     border-radius: 8px;
+}
+
+/* The center pill is drawn by its modules: they hide when no player is open,
+   while the container stays and would leave a thin dark line */
+#custom-media-prev,
+#custom-media,
+#custom-media-next {
+    background: @crust;
+}
+
+#custom-media-prev {
+    border-radius: 8px 0 0 8px;
+}
+
+#custom-media-next {
+    border-radius: 0 8px 8px 0;
 }
 
 #workspaces {
